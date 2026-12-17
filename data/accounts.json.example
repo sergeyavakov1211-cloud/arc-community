@@ -1,0 +1,16 @@
+[
+  {
+    "email": "user@example.com",
+    "email_password": "your-imap-app-password",
+    "first_name": "Alex",
+    "last_name": "Dev",
+    "position": "Developer",
+    "company": "My Company",
+    "linkedin_url": "",
+    "status": "",
+    "bio": "",
+    "location": "",
+    "proxy": null,
+    "enabled": true
+  }
+]

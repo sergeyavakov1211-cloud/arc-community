@@ -1,0 +1,100 @@
+# Скопируйте в config.yaml и заполните
+
+imap:
+  host: imap.gmail.com
+  port: 993
+  use_ssl: true
+  folder: INBOX
+
+site:
+  base_url: https://community.arc.io
+  tenant_id: "688b1c42d1f8bff20fcac7a4"
+  tenant_slug: arc
+  application: gradual
+  cdp_api_key: "70859d428031eea369d7c7b108554768"
+  return_to: https://community.arc.io/home/profile
+  client_version: "Gradual - v3.94.0"
+  locale: sr
+
+# Сербский fingerprint в HTTP / GraphQL / CDP
+serbia:
+  locale: sr-RS
+  site_locale: sr
+  timezone: Europe/Belgrade
+  country_code: RS
+  accept_language: "sr-RS,sr;q=0.9,en-US;q=0.8,en;q=0.7"
+
+# Резидентный прокси RS (или задайте SERBIA_PROXY_URL в .env)
+proxy:
+  enabled: true
+  scheme: http
+  host: gate.your-provider.com
+  port: 10000
+  username_base: your_login
+  username_template: "{username_base}-country-{country}-session-{session}"
+  country: RS
+  sticky_per_profile: true
+  # url: "http://user-country-rs-session-{session}:pass@host:10000"
+
+# curl_cffi — TLS как Chrome
+http:
+  impersonate: chrome131
+  timeout: 60
+
+# CapSolver (ключ в .env → CAPSOLVER_API_KEY)
+captcha:
+  enabled: true
+  prefer_cloudflare_challenge: true
+  # turnstile_site_key: "0x4AAAAAAAfLhE1V6t4p-EUO"
+  header_name: x-captcha-token
+  max_retries_per_request: 3
+  poll_interval: 2
+  max_wait_seconds: 120
+
+# Шифрование SQLite
+encryption:
+  enabled: true
+  encrypt_sessions: true
+
+# Аккаунты в SQLite (data/arc.db). Источники (при каждом запуске синхронизируются):
+#   data/mail.txt      — email:password (рекомендуется)
+#   data/proxies.txt   — прокси, строка N → почта N
+#   data/accounts.json — альтернатива JSON
+# Скопируйте mail.txt.example → mail.txt, proxies.txt.example → proxies.txt
+
+accounts: []
+
+bot:
+  run:
+    register: false
+    fill_profile: false
+    daily: true
+    engage: true
+    video_slug: bridging-defi-and-tradfi-2026-04-27
+  registration:
+    randomize_profile: true
+    female_name_chance: 0.45
+    save_to_database: true
+  delays:
+    min_seconds: 0.5
+    max_seconds: 3.0
+    between_accounts_min: 30
+    between_accounts_max: 120
+  probabilities:
+    like: 0.7
+    comment: 0.4
+    reply: 0.25
+    add_friend: 0.3
+    reply_dm: 0.5
+    watch_video: 0.9
+    read_article: 0.8
+  comment_templates:
+    - "Thanks for sharing!"
+    - "Great insights."
+  dm_reply_templates:
+    - "Hi! Thanks for reaching out."
+  daily_video_slugs:
+  # Из HAR checkvideo:
+    - bridging-defi-and-tradfi-2026-04-27
+  daily_article_slugs: []
+  target_user_ids: []
